@@ -4,7 +4,7 @@ import axios from "axios";
 // backend roda em 127.0.0.1:8000 (python manage.py runserver). Ao publicar
 // (ex.: AWS), troque pela URL/IP real do backend em produção.
 const api = axios.create({
-  baseURL: "http://127.0.0.1:8000/api",
+  baseURL: import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api",
 });
 
 // Anexa o token JWT salvo no login em toda requisição autenticada.
