@@ -67,3 +67,13 @@ src/
   router/       rotas e guarda de autenticação
   services/     api.js (instância do axios)
 ```
+
+## Publicação (AWS Lightsail)
+
+A aplicação está publicada em **http://54.232.145.168** (Ubuntu 24.04 + nginx +
+gunicorn). O nginx entrega o site Vue em `/` e encaminha `/api/` para a API
+Django. O build de produção usa a variável `VITE_API_URL=/api`:
+
+```bash
+VITE_API_URL=/api npm run build
+```
