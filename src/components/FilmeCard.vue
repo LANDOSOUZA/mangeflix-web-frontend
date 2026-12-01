@@ -12,8 +12,12 @@ defineEmits(["favoritar", "desfavoritar"]);
     <img :src="filme.imagem" :alt="filme.titulo" class="poster" />
     <div class="info">
       <h3>{{ filme.titulo }}</h3>
-      <p class="meta">{{ filme.genero }} · {{ filme.ano_lancamento }}</p>
-      <p class="sinopse">{{ filme.sinopse }}</p>
+      <p class="meta">
+        {{ filme.ano_lancamento }}
+        <span v-if="filme.duracao"> · {{ filme.duracao }}</span>
+      </p>
+      <p v-if="filme.nota" class="nota">Nota: {{ Number(filme.nota) }} / 5</p>
+      <p v-if="filme.sinopse" class="sinopse">{{ filme.sinopse }}</p>
 
       <button
         v-if="!favoritado"
@@ -68,6 +72,12 @@ defineEmits(["favoritar", "desfavoritar"]);
   margin: 0;
   font-size: 0.8rem;
   color: #aaa;
+}
+
+.nota {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: bold;
 }
 
 .sinopse {
